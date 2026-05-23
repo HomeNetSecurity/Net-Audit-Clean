@@ -3,22 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Network Audit</title>
+    <title>Net-Audit-Clean</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app">
-      <section class="panel">
-        <div class="header">
-          <div>
-            <p class="eyebrow">Network Audit</p>
-            <h1>Discovered Devices</h1>
-          </div>
-          <button id="refresh-button" type="button">Refresh</button>
-        </div>
+    <main class="shell">
+      <section id="login-view" class="login-view">
+        <form id="login-form" class="login-panel">
+          <p class="eyebrow">Net-Audit-Clean</p>
+          <h1>Network Scanner Dashboard</h1>
+          <label>
+            Username
+            <input id="username" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p id="login-error" class="form-error" role="alert"></p>
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
 
-        <p id="status" class="status">Loading devices...</p>
-        <ul id="devices" class="devices" aria-live="polite"></ul>
+      <section id="dashboard-view" class="dashboard hidden">
+        <aside class="sidebar">
+          <div>
+            <p class="eyebrow">Net-Audit-Clean</p>
+            <h1>Scanner</h1>
+          </div>
+          <nav class="nav-tabs" aria-label="Dashboard sections">
+            <button class="nav-tab active" type="button" data-view="devices-panel">Devices</button>
+            <button class="nav-tab" type="button" data-view="admin-panel">Admin</button>
+          </nav>
+          <button id="logout-button" class="secondary-button" type="button">Sign out</button>
+        </aside>
+
+        <section class="content">
+          <div id="devices-panel" class="view-panel">
+            <div class="toolbar">
+              <div>
+                <p class="eyebrow">Live Inventory</p>
+                <h2>Devices</h2>
+              </div>
+              <div class="actions">
+                <label class="toggle">
+                  <input id="auto-refresh" type="checkbox" checked />
+                  Auto refresh
+                </label>
+                <button id="scan-button" type="button">Run scan</button>
+              </div>
+            </div>
+
+            <div class="metrics">
+              <article>
+                <span>Devices</span>
+                <strong id="device-count">0</strong>
+              </article>
+              <article>
+                <span>Status</span>
+                <strong id="scan-state">Idle</strong>
+              </article>
+              <article>
+                <span>Target</span>
+                <strong id="scan-target">Auto</strong>
+              </article>
+              <article>
+                <span>Last scan</span>
+                <strong id="last-scan">Never</strong>
+              </article>
+            </div>
+
+            <p id="status" class="status">Sign in complete. Run a scan to discover devices.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>IP address</th>
+                    <th>Hostname</th>
+                    <th>Status</th>
+                    <th>Last seen</th>
+                  </tr>
+                </thead>
+                <tbody id="devices"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="admin-panel" class="view-panel hidden">
+            <div class="toolbar">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h2>Scanner Settings</h2>
+              </div>
+            </div>
+
+            <form id="config-form" class="settings-form">
+              <label>
+                Scan target
+                <input id="target-override" placeholder="Auto-detect, or enter 192.168.1.0/24" />
+              </label>
+              <p class="hint">Leave blank to scan the detected local IPv4 subnet.</p>
+              <p id="config-message" class="status"></p>
+              <button type="submit">Save settings</button>
+            </form>
+          </div>
+        </section>
       </section>
     </main>
 
