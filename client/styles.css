@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #18212f;
+  background: #eef2f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button {
+  border: 1px solid #0f766e;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.app {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.panel {
+  width: min(680px, 100%);
+  border: 1px solid #d8dee7;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 28px;
+  box-shadow: 0 18px 40px rgb(20 32 45 / 10%);
+}
+
+.header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: #0f766e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.status {
+  color: #526072;
+  margin: 20px 0 14px;
+}
+
+.status.error {
+  color: #b42318;
+}
+
+.devices {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.device {
+  align-items: center;
+  border: 1px solid #dfe5ec;
+  border-radius: 6px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 14px 16px;
+}
+
+.device-ip {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-weight: 700;
+}
+
+.device-details {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.device-hostname {
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+.device-status {
+  border: 1px solid #c8d1dc;
+  border-radius: 999px;
+  color: #344054;
+  font-size: 0.86rem;
+  font-weight: 800;
+  min-width: 76px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.device-status.safe {
+  border-color: #9ad7bd;
+  background: #e7f8ef;
+  color: #0f6b42;
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 22px;
+  }
+
+  .header,
+  .device {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .device-status {
+    width: 100%;
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Audit</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div class="header">
+          <div>
+            <p class="eyebrow">Network Audit</p>
+            <h1>Discovered Devices</h1>
+          </div>
+          <button id="refresh-button" type="button">Refresh</button>
+        </div>
+
+        <p id="status" class="status">Loading devices...</p>
+        <ul id="devices" class="devices" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
